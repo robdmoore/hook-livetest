@@ -1,0 +1,14 @@
+name: noop
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: Constant echoed by the job
+        required: false
+        default: none
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    environment: hook-test
+    steps:
+      - run: echo "noop ${{ inputs.sample }}"
